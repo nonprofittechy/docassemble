@@ -14,7 +14,7 @@ class Conversation(BackgroundAction):
     def call_api(self, prompt):
         self.conversation.append({"role": "user", "content": prompt})
         completion = openai.chat.completions.create(
-            model="gpt-5",
+            model="gpt-6.2-sol",
             messages=self.conversation
         )
         return completion.choices[0].message.content
